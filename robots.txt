@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /app/
+
+Sitemap: https://steadpage.hareramkushwaha.com.np/sitemap.xml
