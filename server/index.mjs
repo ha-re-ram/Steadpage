@@ -38,6 +38,9 @@ const PUBLIC_FILES = new Map([
   ['/robots.txt', 'robots.txt'],
   ['/sitemap.xml', 'sitemap.xml'],
   ['/icon.svg', 'icon.svg'],
+  ['/icon-192.png', 'icon-192.png'],
+  ['/apple-touch-icon.png', 'apple-touch-icon.png'],
+  ['/og-image.png', 'og-image.png'],
   ['/manifest.webmanifest', 'manifest.webmanifest'],
   ['/sw.js', 'sw.js'],
   ['/app', 'app/index.html'],
@@ -55,6 +58,7 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.png': 'image/png',
   '.xml': 'application/xml; charset=utf-8'
 };
 

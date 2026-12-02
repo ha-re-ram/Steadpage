@@ -1,10 +1,12 @@
-const CACHE_NAME = 'steadpage-offline-v2';
+const CACHE_NAME = 'steadpage-offline-v3';
 const ASSETS = [
   '/',
   '/index.html',
   '/styles.css',
   '/accessibility.css',
   '/icon.svg',
+  '/icon-192.png',
+  '/apple-touch-icon.png',
   '/manifest.webmanifest',
   '/app/',
   '/app/index.html',
