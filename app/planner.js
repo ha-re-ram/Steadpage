@@ -152,7 +152,7 @@
       try {
         new Notification('Steadpage timetable reminder', {
           body: `${reminder.time} — ${reminder.title}`,
-          icon: '/icon.svg'
+          icon: '/assets/images/icon.svg'
         });
       } catch {
         // Ignore Notification constructor errors in restricted contexts
@@ -1070,42 +1070,30 @@
       document.querySelector(`[data-view="${targetView}"]`)?.click();
     }
   });
-  let deferredInstallPrompt = null;
-  window.addEventListener('beforeinstallprompt', (event) => {
-    event.preventDefault();
-    deferredInstallPrompt = event;
-    const btn = $('#install-app-btn');
-    if (btn) btn.hidden = false;
-  });
-  $('#install-app-btn')?.addEventListener('click', async () => {
-    if (!deferredInstallPrompt) return;
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice.catch(() => {});
-    deferredInstallPrompt = null;
-    $('#install-app-btn').hidden = true;
-  });
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   }
   syncAccountUI();
   render();
   startReminderLoop();
-  apiRequest('/api/health')
-    .then((res) => {
-      serverAvailable = Boolean(res && res.ok);
-      syncAccountUI();
-      if (!serverAvailable) return;
-      return apiRequest('/api/workspace').then(applyWorkspace).catch(() => {
-        const authParam = new URLSearchParams(window.location.search).get('auth');
-        if (authParam === 'login' || authParam === 'register') {
-          setAuthMode(authParam);
-          if ($('#auth-offline-note')) $('#auth-offline-note').hidden = true;
-          if (authDialog.showModal) authDialog.showModal(); else authDialog.setAttribute('open', '');
-        }
+  if (window.__STEADPAGE_API__) {
+    apiRequest('/api/health')
+      .then((res) => {
+        serverAvailable = Boolean(res && res.ok);
+        syncAccountUI();
+        if (!serverAvailable) return;
+        return apiRequest('/api/workspace').then(applyWorkspace).catch(() => {
+          const authParam = new URLSearchParams(window.location.search).get('auth');
+          if (authParam === 'login' || authParam === 'register') {
+            setAuthMode(authParam);
+            if ($('#auth-offline-note')) $('#auth-offline-note').hidden = true;
+            if (authDialog.showModal) authDialog.showModal(); else authDialog.setAttribute('open', '');
+          }
+        });
+      })
+      .catch(() => {
+        serverAvailable = false;
+        syncAccountUI();
       });
-    })
-    .catch(() => {
-      serverAvailable = false;
-      syncAccountUI();
-    });
+  }
 })();

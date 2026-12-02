@@ -33,14 +33,14 @@ const VALID_COLORS = new Set(['sage', 'clay', 'blue', 'gold', 'plum']);
 const PUBLIC_FILES = new Map([
   ['/', 'index.html'],
   ['/index.html', 'index.html'],
-  ['/styles.css', 'styles.css'],
-  ['/accessibility.css', 'accessibility.css'],
+  ['/assets/css/styles.css', 'assets/css/styles.css'],
+  ['/assets/css/accessibility.css', 'assets/css/accessibility.css'],
+  ['/assets/images/icon.svg', 'assets/images/icon.svg'],
+  ['/assets/images/icon-192.png', 'assets/images/icon-192.png'],
+  ['/assets/images/apple-touch-icon.png', 'assets/images/apple-touch-icon.png'],
+  ['/assets/images/og-image.png', 'assets/images/og-image.png'],
   ['/robots.txt', 'robots.txt'],
   ['/sitemap.xml', 'sitemap.xml'],
-  ['/icon.svg', 'icon.svg'],
-  ['/icon-192.png', 'icon-192.png'],
-  ['/apple-touch-icon.png', 'apple-touch-icon.png'],
-  ['/og-image.png', 'og-image.png'],
   ['/manifest.webmanifest', 'manifest.webmanifest'],
   ['/sw.js', 'sw.js'],
   ['/app', 'app/index.html'],
@@ -220,7 +220,7 @@ export function createServer(db = getDb()) {
       const rel = PUBLIC_FILES.get(pathname);
       const abs = path.join(ROOT_DIR, rel);
       try {
-        const content = fs.readFileSync(abs);
+        let content = fs.readFileSync(abs);
         const ext = path.extname(abs);
         const headers = {
           'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
@@ -229,6 +229,11 @@ export function createServer(db = getDb()) {
         };
         if (pathname.startsWith('/app')) {
           headers['X-Robots-Tag'] = 'noindex, nofollow';
+        }
+        if (rel === 'app/index.html') {
+          content = Buffer.from(
+            content.toString('utf8').replace('</head>', '<script>window.__STEADPAGE_API__=true;</script></head>')
+          );
         }
         res.writeHead(200, headers);
         res.end(content);
