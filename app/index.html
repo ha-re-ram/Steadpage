@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f3d32">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Your daily planning and journal workspace.">
+    <title>Your planner — Steadpage</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="planner.css">
+    <link rel="stylesheet" href="../accessibility.css">
+  </head>
+  <body class="planner-page">
+    <header class="app-header">
+      <a class="brand" href="/" aria-label="Steadpage home"><svg class="brand-emblem" width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="2" y="3" width="24" height="22" rx="3" stroke="currentColor" stroke-width="1.75"/><line x1="9" y1="3" x2="9" y2="25" stroke="#8c5828" stroke-width="1.75"/><line x1="13" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="13" y1="14.5" x2="21" y2="14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="13" y1="19" x2="18" y2="19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Steadpage</span></a>
+      <div class="app-header-right"><a class="back-link" href="/">← <span>Home</span></a><span class="local-badge" id="sync-badge"><span></span> <b id="sync-badge-text">Private on this device</b></span><button id="install-app-btn" class="button button-small button-outline" type="button" hidden>Install app</button><button id="account-open" class="button button-small button-outline" type="button" hidden>Sign in</button><button id="settings-open" class="icon-button" type="button" aria-label="Open settings">⚙</button></div>
+    </header>
+    <nav class="mobile-tabs" aria-label="Planner sections"><button type="button" class="is-active" data-view="today">Daily plan</button><button type="button" data-view="journal">Journal</button><button type="button" data-view="review">Look back</button></nav>
+    <main class="planner-shell">
+      <aside class="planner-sidebar">
+        <div class="side-date"><span class="side-date-day" id="weekday-short">TUE</span><span class="side-date-number" id="day-number">14</span><span class="side-date-month" id="month-short">MAY</span></div>
+        <div class="side-nav-label">YOUR SPACE</div>
+        <button class="side-nav-item is-active" type="button" data-view="today"><span>▦</span> Daily plan</button>
+        <button class="side-nav-item" type="button" data-view="journal"><span>✎</span> Journal</button>
+        <button class="side-nav-item" type="button" data-view="review"><span>◷</span> Look back</button>
+        <div class="side-habits-head"><span class="side-nav-label">YOUR HABITS</span><button data-open-habit class="tiny-add" type="button" aria-label="Add a habit">+</button></div>
+        <div id="habit-list" class="habit-list"></div>
+        <div class="sidebar-bottom"><div class="sidebar-quote">“A plan is a place to begin, not a test to pass.”</div><span>STEADPAGE · A DAILY PRACTICE</span></div>
+      </aside>
+
+      <section class="planner-main" aria-live="polite">
+        <div id="reminder-banner" class="reminder-banner" hidden role="region" aria-label="In-app timetable reminder">
+          <div class="reminder-banner-copy">
+            <span class="eyebrow">TIMETABLE REMINDER</span>
+            <p id="reminder-banner-text"></p>
+          </div>
+          <div class="reminder-banner-actions">
+            <button id="reminder-mark-done" class="button button-small button-dark" type="button">Mark done</button>
+            <button id="reminder-dismiss" class="button button-small button-outline" type="button">Dismiss</button>
+          </div>
+        </div>
+        <div id="today-view">
+          <div class="planner-topline">
+            <div><p class="eyebrow" id="long-date">TUESDAY, MAY 14</p><h1>Your day,<br><em>at your pace.</em></h1></div>
+            <div class="date-control">
+              <label for="selected-date">Choose a date</label>
+              <div class="date-nav-row">
+                <button id="date-prev" class="icon-button" type="button" aria-label="Previous day">←</button>
+                <input id="selected-date" type="date">
+                <button id="date-next" class="icon-button" type="button" aria-label="Next day">→</button>
+                <button id="date-today" class="button button-small button-outline" type="button">Today</button>
+              </div>
+            </div>
+          </div>
+          <div class="day-summary"><div class="day-summary-copy"><span class="summary-label">TODAY'S MOMENTUM</span><strong id="progress-count">0 <small>of 0 activities</small></strong><span id="progress-message">A fresh page. What would you like to make room for?</span></div><div class="progress-ring" id="progress-ring" aria-label="0 percent complete"><div><b id="progress-percent">0%</b><small>done</small></div></div></div>
+          <div class="activity-heading"><div><p class="eyebrow">THE PLAN</p><h2>What matters today</h2></div><div class="activity-heading-actions"><button id="habit-manage-open" class="button button-outline" type="button">Habits</button><button id="add-open" class="button button-dark" type="button"><span class="plus">+</span> Add an activity</button></div></div>
+          <div id="mobile-habit-bar" class="mobile-habit-bar" aria-label="Filter by habit"></div>
+          <form id="quick-add-form" class="quick-add-form">
+            <input id="quick-add-input" class="text-field" type="text" maxlength="100" placeholder="Quick add an activity for this day…" aria-label="Quick add an activity">
+            <button class="button button-small button-dark" type="submit">Add</button>
+          </form>
+          <div id="filter-banner" class="filter-banner" hidden>
+            <span id="filter-label"></span>
+            <button id="filter-clear" class="button button-small button-outline" type="button">Show all</button>
+          </div>
+          <div id="activity-list" class="activity-list"></div>
+          <div id="empty-state" class="empty-state" hidden><div class="empty-illustration">✳</div><h3>Give today a starting point.</h3><p>Add one thing you want to make time for, or load four editable starter blocks based on a fixed timetable and daily review.</p><div class="empty-actions"><button class="button button-dark" type="button" data-open-add>+ Add your first activity</button><button id="seed-starter" class="button button-outline" type="button">Load 4 starter blocks</button></div></div>
+          <section class="reflection-card"><div class="reflection-mark">✳</div><div class="reflection-content"><p class="eyebrow">A MOMENT TO CHECK IN</p><label for="day-note">What would make today feel meaningful?</label><textarea id="day-note" rows="2" maxlength="500" placeholder="A thought, an intention, or a note to come back to…"></textarea><span class="save-hint" id="note-save-hint">Saved on this device</span></div></section>
+          <div class="daily-review" id="daily-review"></div>
+        </div>
+
+        <div id="journal-view" hidden>
+          <div class="planner-topline">
+            <div>
+              <p class="eyebrow" id="journal-long-date">TUESDAY, MAY 14</p>
+              <h1>The daily ledger,<br><em>without a mask.</em></h1>
+            </div>
+            <div class="date-control">
+              <label for="journal-date">Journal date</label>
+              <div class="date-nav-row">
+                <button id="journal-prev" class="icon-button" type="button" aria-label="Previous journal day">←</button>
+                <input id="journal-date" type="date">
+                <button id="journal-next" class="icon-button" type="button" aria-label="Next journal day">→</button>
+                <button id="journal-today" class="button button-small button-outline" type="button">Today</button>
+              </div>
+            </div>
+          </div>
+
+          <blockquote class="journal-epigraph">
+            “A non-writing writer is a monster courting insanity.”
+            <cite>— Franz Kafka</cite>
+          </blockquote>
+
+          <div class="journal-sheet">
+            <div class="journal-mood-bar">
+              <span class="journal-section-label">HOW TODAY FEELS <span class="optional">(optional)</span></span>
+              <div class="mood-chips" id="mood-chips" role="group" aria-label="Optional feeling tags">
+                <button type="button" class="mood-chip" data-mood="Calm">Calm</button>
+                <button type="button" class="mood-chip" data-mood="Hopeful">Hopeful</button>
+                <button type="button" class="mood-chip" data-mood="Tender">Tender</button>
+                <button type="button" class="mood-chip" data-mood="Restless">Restless</button>
+                <button type="button" class="mood-chip" data-mood="Heavy">Heavy</button>
+                <button type="button" class="mood-chip" data-mood="Clear">Clear</button>
+              </div>
+            </div>
+
+            <label class="journal-field-label" for="journal-entry">Write what happened—and what you actually felt</label>
+            <p class="journal-field-hint">Joy, sadness, love, doubt, discipline, or distraction. Nothing here is scored or shared.</p>
+            <textarea id="journal-entry" class="journal-ruled-textarea" rows="10" maxlength="8000" placeholder="Put today on the page honestly…"></textarea>
+
+            <label class="journal-field-label" for="journal-mirror">The mirror question <span class="optional">(optional)</span></label>
+            <p class="journal-field-hint">If you couldn’t hide from yourself today, what would you admit or thank yourself for?</p>
+            <textarea id="journal-mirror" class="journal-mirror-textarea" rows="3" maxlength="2000" placeholder="One honest sentence to yourself…"></textarea>
+
+            <div class="journal-footer-bar">
+              <span class="save-hint" id="journal-save-hint">Saved on this device only</span>
+              <button id="journal-delete" class="button button-small button-quiet danger-text" type="button" hidden>Delete this page</button>
+            </div>
+          </div>
+
+          <section class="journal-history-section" aria-labelledby="journal-history-heading">
+            <div class="journal-history-head">
+              <h2 id="journal-history-heading">Past pages</h2>
+              <input id="journal-search" class="text-field journal-search" type="search" placeholder="Search entries or mood…" aria-label="Search past journal entries">
+            </div>
+            <div id="journal-history" class="journal-history-list"></div>
+          </section>
+        </div>
+
+        <div id="review-view" hidden>
+          <div class="planner-topline review-topline"><div><p class="eyebrow">YOUR WEEK, IN YOUR WORDS</p><h1>A little space<br><em>to look back.</em></h1></div><div class="date-control"><label for="review-date">Review week ending</label><input id="review-date" type="date"></div></div>
+          <p class="review-intro">A review of what you recorded—not a scorecard. Notice what helped, what got in the way, and one thing you might adjust.</p>
+          <div id="weekly-review-content"></div>
+          <section class="reflection-card weekly-note-card"><div class="reflection-mark">✎</div><div class="reflection-content"><p class="eyebrow">YOUR REFLECTION</p><label for="week-note">What do you want to remember from this week?</label><textarea id="week-note" rows="3" maxlength="1000" placeholder="Keep what worked. Adjust what didn't. Begin again when you're ready."></textarea><span class="save-hint" id="week-note-hint">Saved on this device</span></div></section>
+        </div>
+      </section>
+      <aside class="mentor-rail"><div class="mentor-orb">✳</div><p class="eyebrow">A GENTLE REMINDER</p><h2>Keep the plan<br><em>kind to you.</em></h2><p class="mentor-rail-copy">A day that changes is still your day. Move things around, take a pause, or start with one small step.</p><div class="mentor-rail-rule"></div><div class="mentor-rail-fact"><span>01</span><p>Plans can change.<br><b>Your progress still counts.</b></p></div><div class="mentor-rail-fact"><span>02</span><p>Rest is part of a<br><b>routine that lasts.</b></p></div><div class="mentor-rail-bottom">YOUR DAYS BELONG TO YOU</div></aside>
+    </main>
+
+    <dialog id="activity-dialog" class="form-dialog">
+      <form id="activity-form" method="dialog">
+        <div class="dialog-heading"><div><p class="eyebrow">MAKE ROOM FOR IT</p><h2 id="activity-dialog-title">Add an activity</h2></div><button class="icon-button dialog-close" type="button" aria-label="Close">×</button></div>
+        <input type="hidden" id="activity-id">
+        <label class="field-label" for="activity-title">What would you like to do? <span>*</span></label><input id="activity-title" class="text-field" type="text" maxlength="100" required placeholder="e.g. Review today's notes">
+        <div class="field-row"><div><label class="field-label" for="activity-category">Habit or area</label><select id="activity-category" class="text-field"></select></div><div><label class="field-label" for="activity-time">Time <span class="optional">optional</span></label><input id="activity-time" class="text-field" type="time"></div></div>
+        <div class="field-row"><div><label class="field-label" for="activity-duration">Duration <span class="optional">minutes</span></label><input id="activity-duration" class="text-field" type="number" min="5" max="720" step="5" placeholder="30"></div><div><label class="field-label" for="activity-repeat">Repeat</label><select id="activity-repeat" class="text-field"><option value="none">Just this day</option><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekly">Every week</option></select></div></div>
+        <label class="field-label" for="activity-note">A note to yourself <span class="optional">optional</span></label><textarea id="activity-note" class="text-field text-area" rows="3" maxlength="300" placeholder="Anything that will help you begin?"></textarea>
+        <p class="dialog-hint">A plan is flexible. You can update it at any time.</p><div class="dialog-actions"><button id="activity-delete" class="button button-quiet danger-text" type="button" hidden>Delete activity</button><button class="button button-outline dialog-cancel" type="button">Cancel</button><button id="activity-submit" class="button button-dark" type="submit">Add to my day</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="habit-dialog" class="form-dialog small-dialog">
+      <form id="habit-form" method="dialog"><div class="dialog-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="habit-dialog-title">Add a habit</h2></div><button class="icon-button dialog-close" type="button" aria-label="Close">×</button></div><input type="hidden" id="habit-id"><label class="field-label" for="habit-title">Habit or area name <span>*</span></label><input id="habit-title" class="text-field" type="text" maxlength="40" required placeholder="e.g. Creative practice"><label class="field-label" for="habit-color">Choose a color</label><select id="habit-color" class="text-field"><option value="sage">Sage</option><option value="clay">Clay</option><option value="blue">Blue</option><option value="gold">Gold</option><option value="plum">Plum</option></select><div class="dialog-actions"><button id="habit-delete" class="button button-quiet danger-text" type="button" hidden>Delete habit</button><button class="button button-outline dialog-cancel" type="button">Cancel</button><button id="habit-submit" class="button button-dark" type="submit">Add habit</button></div></form>
+    </dialog>
+
+    <dialog id="habit-manage-dialog" class="form-dialog small-dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">YOUR ROUTINE</p><h2>Your habits and areas</h2></div><button class="icon-button dialog-close" type="button" aria-label="Close">×</button></div>
+      <p class="settings-copy">Use these areas to organize your activities. Rename or remove any of them; your activity records stay in place.</p>
+      <div id="habit-manage-list" class="habit-manage-list"></div>
+      <div class="dialog-actions"><button class="button button-outline" type="button" data-open-habit>Add a habit</button><button class="button button-dark dialog-cancel" type="button">Done</button></div>
+    </dialog>
+
+    <dialog id="auth-dialog" class="form-dialog small-dialog">
+      <form id="auth-form" method="dialog">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">PRIVATE ACCOUNT</p><h2 id="auth-dialog-title">Sign in to Steadpage</h2></div>
+          <button class="icon-button dialog-close" type="button" aria-label="Close">×</button>
+        </div>
+        <p class="settings-copy" id="auth-copy">Keep your timetable, activities, and encrypted journal isolated to your own account across sessions.</p>
+        <div id="auth-name-wrap" hidden>
+          <label class="field-label" for="auth-name">Name <span class="optional">optional</span></label>
+          <input id="auth-name" class="text-field" type="text" maxlength="60" placeholder="How should we greet you?">
+        </div>
+        <label class="field-label" for="auth-email">Email <span>*</span></label>
+        <input id="auth-email" class="text-field" type="email" required autocomplete="email" placeholder="you@example.com">
+        <label class="field-label" for="auth-password">Password <span>*</span></label>
+        <div class="password-row">
+          <input id="auth-password" class="text-field" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
+          <button id="auth-toggle-pw" class="button button-small button-outline" type="button" aria-label="Show password">Show</button>
+        </div>
+        <p class="auth-error" id="auth-error" hidden></p>
+        <p class="settings-copy" id="auth-offline-note" hidden>Account sync requires running the Steadpage server (<code>node server/index.mjs</code>). You can continue using local browser storage without signing in.</p>
+        <div class="dialog-actions">
+          <button id="auth-mode-toggle" class="button button-quiet" type="button">Create an account</button>
+          <button id="auth-submit" class="button button-dark" type="submit">Sign in</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="settings-dialog" class="form-dialog">
+      <form id="settings-form" method="dialog">
+        <div class="dialog-heading"><div><p class="eyebrow">YOUR SPACE &amp; PRIVACY</p><h2>Settings</h2></div><button class="icon-button dialog-close" type="button" aria-label="Close">×</button></div>
+        <p class="settings-copy" id="settings-mode-copy">Local preview saves your activities and journal in this browser only. Sign in to sync with your private account.</p>
+
+        <div id="account-settings-fields" hidden>
+          <label class="field-label" for="setting-timezone">Timezone</label>
+          <input id="setting-timezone" class="text-field" type="text" maxlength="60" placeholder="Asia/Kolkata">
+
+          <label class="checkbox-row">
+            <input id="setting-mentor-opt-in" type="checkbox" checked>
+            <span>Enable grounded mentor observations on my records</span>
+          </label>
+          <label class="checkbox-row">
+            <input id="setting-include-journal" type="checkbox">
+            <span>Include journal mood tags in mentor observations (journal text stays private)</span>
+          </label>
+          <label class="checkbox-row">
+            <input id="setting-reminders" type="checkbox">
+            <span>Enable timetable reminders while this workspace is open</span>
+          </label>
+          <div class="reminder-tools">
+            <span class="save-hint" id="notification-status">Browser notifications: checking…</span>
+            <button id="test-reminder-btn" class="button button-small button-outline" type="button">Test reminder pop-up</button>
+          </div>
+          <div class="field-row">
+            <div><label class="field-label" for="setting-quiet-start">Quiet hours start</label><input id="setting-quiet-start" class="text-field" type="time" value="22:00"></div>
+            <div><label class="field-label" for="setting-quiet-end">Quiet hours end</label><input id="setting-quiet-end" class="text-field" type="time" value="07:00"></div>
+          </div>
+        </div>
+
+        <div class="settings-buttons">
+          <button id="save-settings" class="button button-dark" type="submit" hidden>Save preferences</button>
+          <button id="export-data" class="button button-outline" type="button">Download my data</button>
+          <button id="import-data" class="button button-outline" type="button">Import backup</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+          <button id="sign-out-btn" class="button button-outline" type="button" hidden>Sign out</button>
+          <button id="reset-data" class="button button-outline danger-outline" type="button">Clear my local data</button>
+          <button id="delete-account-btn" class="button button-outline danger-outline" type="button" hidden>Delete my account</button>
+        </div>
+        <div class="dialog-actions"><button class="button button-outline dialog-cancel" type="button">Close</button></div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="planner.js" defer></script>
+  </body>
+</html>

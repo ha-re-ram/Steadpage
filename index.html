@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f3d32">
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Steadpage is a personal daily record, fixed timetable planner, and self-mentoring workspace. Plan your own activities, record what actually happened, keep a private daily journal, and review your own evidence without streak pressure.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Steadpage — Keep the record. Adjust the pace.">
+    <meta property="og:description" content="Plan your own fixed timetable, record what actually happened, keep an honest daily journal, and review your own history with a calm, evidence-based mentor.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Steadpage — Keep the record. Adjust the pace.">
+    <meta name="twitter:description" content="Plan your own fixed timetable, record what actually happened, keep an honest daily journal, and review your own history with a calm, evidence-based mentor.">
+    <title>Steadpage — Keep the record. Adjust the pace.</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="accessibility.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Steadpage",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Web",
+        "description": "A personal daily record, fixed timetable planner, private journal, and evidence-based self-mentoring workspace for adults.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does Steadpage do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Steadpage helps adults plan a daily timetable, record what actually happened (done, partial, missed, or rescheduled), write a private daily journal, and review their own recorded evidence to choose a practical next step."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the four habits mandatory?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Diary and self-reporting, discipline, homework and same-day revision, and a fixed timetable are offered as optional starter ideas inspired by Avadh Ojha Sir. You can rename, reorder, pause, or delete any habit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Steadpage affiliated with Avadh Ojha Sir?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Steadpage is an independent, adult-focused self-mentoring workspace and is not affiliated with or endorsed by Avadh Ojha Sir."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="landing-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="Steadpage home">
+        <svg class="brand-emblem" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="3" width="24" height="22" rx="3" stroke="currentColor" stroke-width="1.75"/>
+          <line x1="9" y1="3" x2="9" y2="25" stroke="#8c5828" stroke-width="1.75"/>
+          <line x1="13" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="13" y1="14.5" x2="21" y2="14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="13" y1="19" x2="18" y2="19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Steadpage</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#the-loop">The loop</a>
+        <a href="#starting-habits">Starting habits</a>
+        <a href="#mentor-review">Mentor review</a>
+        <a class="button button-small button-dark" href="/app/">Open planner</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">Personal daily record and self-mentor</p>
+          <h1>Keep the record. Adjust the pace.</h1>
+          <p class="hero-lede">
+            Steadpage is a calm workspace for adults who want a routine that survives real life. Plan your own timetable, write an honest daily journal, and review your own evidence—without streak counters or guilt.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="/app/">Open the planner</a>
+            <a class="text-link" href="#the-loop">See how the loop works</a>
+          </div>
+          <ul class="hero-assurances" aria-label="Core principles">
+            <li>Shape your own habits and fixed timetable</li>
+            <li>Missed days stay data, never failure</li>
+            <li>Use locally in your browser or create a private account</li>
+          </ul>
+        </div>
+
+        <aside class="folio-specimen" aria-label="Interactive example of a daily record and mentor observation">
+          <div class="folio-sheet">
+            <div class="folio-header">
+              <div>
+                <span class="folio-kicker">Interactive sample folio</span>
+                <h2>Thursday’s Page</h2>
+              </div>
+              <span class="folio-tag">Plan → Record → Adjust</span>
+            </div>
+
+            <div class="folio-entries" id="hero-folio">
+              <div class="folio-row">
+                <span class="folio-time">07:30</span>
+                <div class="folio-body">
+                  <strong>Morning reading and brief notes</strong>
+                  <span class="folio-meta">Diary and reflection, 25 min</span>
+                </div>
+                <button type="button" class="state-pill state-done" data-hero-item="Morning reading" data-state="done">Done</button>
+              </div>
+
+              <div class="folio-row">
+                <span class="folio-time">12:30</span>
+                <div class="folio-body">
+                  <strong>Practice problems: set B</strong>
+                  <span class="folio-meta">Homework and revision, 45 min</span>
+                </div>
+                <button type="button" class="state-pill state-partial" data-hero-item="Practice problems" data-state="partial">Partial</button>
+              </div>
+
+              <div class="folio-row">
+                <span class="folio-time">18:00</span>
+                <div class="folio-body">
+                  <strong>Evening walk and reset</strong>
+                  <span class="folio-meta">Fixed timetable, 30 min</span>
+                </div>
+                <button type="button" class="state-pill state-missed" data-hero-item="Evening walk" data-state="missed">Missed</button>
+              </div>
+
+              <div class="folio-row folio-row-last">
+                <span class="folio-time">21:15</span>
+                <div class="folio-body">
+                  <strong>Day’s note</strong>
+                  <span class="folio-note">“Ran late at work; 18:00 block was unrealistic today.”</span>
+                </div>
+                <span class="state-pill state-adjusted">Recorded</span>
+              </div>
+            </div>
+
+            <div class="folio-margin-note">
+              <span class="margin-label">Mentor observation</span>
+              <p id="hero-mentor-note">
+                You completed Morning reading and started Practice problems, while Evening walk was missed. Consider moving the evening block to 19:30 or trimming set B to 30 minutes tomorrow.
+              </p>
+            </div>
+            <p class="folio-interactive-hint">Click any status pill above to see how the observation adapts.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section id="the-loop" class="loop-section">
+        <div class="wrap loop-layout">
+          <div class="loop-intro">
+            <p class="eyebrow">The daily loop</p>
+            <h2>A routine that can begin again.</h2>
+            <p>
+              Most planners assume every day will go to script. Steadpage separates what you intended from what actually happened, so you can learn from real weeks instead of abandoning a plan after one disruption.
+            </p>
+            <p class="loop-callout">
+              A missed activity is not a moral failure—it is information about timing, energy, or scope.
+            </p>
+            <a class="button button-outline" href="/app/">Try today’s page</a>
+          </div>
+
+          <ol class="loop-steps">
+            <li class="loop-step">
+              <span class="step-index">01</span>
+              <div>
+                <h3>Plan what fits your day</h3>
+                <p>Add one-off or recurring activities with as little as a name and date, or include time, duration, habit area, and a quick note.</p>
+              </div>
+            </li>
+            <li class="loop-step">
+              <span class="step-index">02</span>
+              <div>
+                <h3>Record what actually happened</h3>
+                <p>Mark each item done, partial, missed, or rescheduled—and write freely in the daily journal about what you felt and faced.</p>
+              </div>
+            </li>
+            <li class="loop-step">
+              <span class="step-index">03</span>
+              <div>
+                <h3>Review your own evidence</h3>
+                <p>Look back over a day or a seven-day window. The review cites only the activities and notes you entered—never invented history.</p>
+              </div>
+            </li>
+            <li class="loop-step">
+              <span class="step-index">04</span>
+              <div>
+                <h3>Choose one practical next step</h3>
+                <p>Shorten a block that keeps slipping, shift an unrealistic time, or keep what already works. You stay in control of every change.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="starting-habits" class="habits-section wrap">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Optional starting inspiration</p>
+            <h2>Four habits, anchored by a fixed timetable.</h2>
+          </div>
+          <p class="section-aside">
+            Steadpage draws inspiration from four practical habits Avadh Ojha Sir emphasizes from school life—especially the fourth habit: following a fixed timetable alongside regular revision and self-reporting. They appear in the planner only as editable starter ideas you can rename, reorder, pause, or remove. Steadpage is built for adults and is not affiliated with or endorsed by Avadh Ojha Sir.
+          </p>
+        </div>
+
+        <div class="habits-ledger">
+          <article class="habit-specimen">
+            <div class="habit-specimen-head">
+              <span class="habit-num">I</span>
+              <span class="habit-tag">Starter idea · Editable</span>
+            </div>
+            <h3>Keeping a diary &amp; mirror</h3>
+            <p>Track daily tasks, schedules, and unvarnished feelings—joy, sadness, doubt, or love—like a private daily report card you cannot hide from.</p>
+          </article>
+
+          <article class="habit-specimen">
+            <div class="habit-specimen-head">
+              <span class="habit-num">II</span>
+              <span class="habit-tag">Starter idea · Editable</span>
+            </div>
+            <h3>Maintaining discipline</h3>
+            <p>Show up consistently and follow commitments you chose, regardless of mood, with steps small enough to sustain.</p>
+          </article>
+
+          <article class="habit-specimen">
+            <div class="habit-specimen-head">
+              <span class="habit-num">III</span>
+              <span class="habit-tag">Starter idea · Editable</span>
+            </div>
+            <h3>Homework &amp; same-day revision</h3>
+            <p>Complete daily assignments and revise what you studied or practiced the same day, before it fades.</p>
+          </article>
+
+          <article class="habit-specimen">
+            <div class="habit-specimen-head">
+              <span class="habit-num">IV · The Fourth Habit</span>
+              <span class="habit-tag">Starter idea · Editable</span>
+            </div>
+            <h3>Following a fixed timetable</h3>
+            <p>Protect dedicated blocks for focused work or study, revision, exercise, and rest—and adjust the timetable from evidence when life shifts.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="mentor-review" class="mentor-section">
+        <div class="wrap mentor-grid">
+          <div class="mentor-copy">
+            <p class="eyebrow">Grounded self-mentoring</p>
+            <h2>Supportive, specific, and honest about the facts.</h2>
+            <p>
+              A useful mentor does not flatter you with empty praise or scold you for a missed block. Steadpage’s review summarizes only what you recorded, points to the dates and items it is reading, and suggests one small adjustment you can accept, edit, or ignore.
+            </p>
+            <div class="preview-disclosure">
+              <strong>Works out of the box:</strong> Open <code>/app/</code> directly with no sign-up—your timetable, notes, and journal are saved privately in your browser, with JSON export and import for backups. Optional multi-user server sync is also included in the repository when self-hosted.
+            </div>
+          </div>
+
+          <div class="mentor-compare" aria-label="Comparison between streak-based apps and Steadpage">
+            <div class="compare-block">
+              <span class="compare-label">WHAT STEADPAGE AVOIDS</span>
+              <ul>
+                <li>Broken-streak penalties that erase weeks of effort</li>
+                <li>Generic motivational slogans detached from your day</li>
+                <li>Rigid categories you cannot rename or delete</li>
+              </ul>
+            </div>
+            <div class="compare-block compare-block-accent">
+              <span class="compare-label">WHAT STEADPAGE DOES</span>
+              <ul>
+                <li>Separates planned work from done, partial, missed, and rescheduled</li>
+                <li>Keeps dated history and your own daily or weekly notes</li>
+                <li>Helps you pick one realistic adjustment for tomorrow</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-cta">
+        <div class="wrap closing-inner">
+          <div>
+            <p class="eyebrow">Begin with today’s page</p>
+            <h2>Open the ledger and make it yours.</h2>
+          </div>
+          <a class="button button-cream" href="/app/">Open your planner</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <a class="brand" href="/">
+        <svg class="brand-emblem" width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="3" width="24" height="22" rx="3" stroke="currentColor" stroke-width="1.75"/>
+          <line x1="9" y1="3" x2="9" y2="25" stroke="#8c5828" stroke-width="1.75"/>
+          <line x1="13" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="13" y1="14.5" x2="21" y2="14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="13" y1="19" x2="18" y2="19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Steadpage</span>
+      </a>
+      <p>© 2026 <a href="https://hareramkushwaha.com.np/" target="_blank" rel="noopener">HARERAM KUSHWAHA</a>. Independent self-mentoring workspace—not affiliated with Avadh Ojha Sir.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#the-loop">The loop</a>
+        <a href="#starting-habits">Habits</a>
+        <a href="/app/">Planner</a>
+      </nav>
+    </footer>
+    <div class="wrap credits-strip">
+      <p><strong>Credits &amp; copyright:</strong> Built by <a href="https://hareramkushwaha.com.np/" target="_blank" rel="noopener">HARERAM KUSHWAHA</a> (<a href="https://github.com/ha-re-ram" target="_blank" rel="noopener">GitHub</a> · <a href="https://linkedin.com/in/ha-re-ram" target="_blank" rel="noopener">LinkedIn</a>). Habit framework inspired by the four school-day habits emphasized by Avadh Ojha Sir (independent product; not affiliated or endorsed). Journal epigraph by Franz Kafka.</p>
+    </div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      }
+    </script>
+    <script>
+      (() => {
+        const order = ['done', 'partial', 'missed', 'planned'];
+        const labels = { done: 'Done', partial: 'Partial', missed: 'Missed', planned: 'Planned' };
+        const pills = [...document.querySelectorAll('[data-hero-item]')];
+        const note = document.getElementById('hero-mentor-note');
+        if (!pills.length || !note) return;
+        function updateNote() {
+          const states = pills.map((p) => ({ name: p.dataset.heroItem, state: p.dataset.state }));
+          const done = states.filter((s) => s.state === 'done').map((s) => s.name);
+          const missed = states.filter((s) => s.state === 'missed').map((s) => s.name);
+          const partial = states.filter((s) => s.state === 'partial').map((s) => s.name);
+          if (done.length === states.length) {
+            note.textContent = 'All three planned blocks were marked done. Keep the same block durations tomorrow rather than overloading the timetable.';
+          } else if (missed.length || partial.length) {
+            const target = missed[0] || partial[0];
+            note.textContent = `You completed ${done.length} of ${states.length} blocks. Since ${target} slipped or ran partial, consider shortening it by 15 minutes or shifting its time tomorrow.`;
+          } else {
+            note.textContent = 'All three blocks are still planned. Record what actually happened at the end of the day to see a grounded adjustment.';
+          }
+        }
+        pills.forEach((pill) => pill.addEventListener('click', () => {
+          const next = order[(order.indexOf(pill.dataset.state) + 1) % order.length];
+          pill.dataset.state = next;
+          pill.textContent = labels[next];
+          pill.className = `state-pill state-${next === 'planned' ? 'adjusted' : next}`;
+          updateNote();
+        }));
+      })();
+    </script>
+  </body>
+</html>

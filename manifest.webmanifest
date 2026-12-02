@@ -1,0 +1,18 @@
+{
+  "name": "Steadpage — Daily Record & Self-Mentor",
+  "short_name": "Steadpage",
+  "description": "Plan your fixed timetable, record what happened, keep an honest daily journal, and review your own progress.",
+  "start_url": "/app/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fcfbf8",
+  "theme_color": "#1f3d32",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

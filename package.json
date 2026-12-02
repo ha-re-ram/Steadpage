@@ -1,0 +1,13 @@
+{
+  "name": "steadpage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Steadpage — personal daily record, fixed timetable, and grounded self-mentor.",
+  "scripts": {
+    "start": "node server/index.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
